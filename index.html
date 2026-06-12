@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ivan Alonso Jurado - AI Workflow Engineer Resume</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        panorama: {
+                            navy: '#002B49',     // Deep Navy Blue
+                            teal: '#00B398',     // Vibrant Teal
+                            sky: '#00A3E0',      // Soft Blue/Cyan
+                            gold: '#FFC72C',     // Warm Gold
+                            slate: '#0F172A',    // Dark Slate text
+                            gray: '#64748B',     // Cool Gray secondary
+                            lightBg: '#F8FAFC'   // Slate 50
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Modern Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Print Media Styles */
+        @media print {
+            body {
+                background-color: white !important;
+                color: #0f172a !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-padding {
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .print-border-none {
+                border: none !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+            }
+            .page-break {
+                page-break-before: always;
+            }
+            /* Ensure gradients & colors print nicely */
+            header {
+                background: #002B49 !important;
+                color: white !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .tech-badge {
+                border: 1px solid #cbd5e1 !important;
+                background-color: #ffffff !important;
+                color: #0f172a !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+
+        .gradient-line {
+            height: 4px;
+            background: linear-gradient(to right, #00B398, #00A3E0, #FFC72C);
+        }
+
+        .highlight-glow {
+            transition: all 0.3s ease;
+        }
+        .highlight-glow:hover {
+            box-shadow: 0 0 15px rgba(0, 179, 152, 0.15);
+            border-color: #00B398;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-panorama-slate font-sans min-h-screen py-6 md:py-12 px-2 sm:px-4 md:px-8">
+
+    <!-- Action Bar / Interactive Control Hub (Hidden in Print) -->
+    <div class="max-w-5xl mx-auto mb-6 no-print">
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center space-x-3">
+                <div class="w-3 h-3 rounded-full bg-panorama-teal animate-pulse"></div>
+                <div>
+                    <h2 class="text-sm font-bold text-panorama-navy">AI Workflow Engineer Candidate Profile</h2>
+                    <p class="text-xs text-panorama-gray">Customized for Panorama Client Experience Internal Application</p>
+                </div>
+            </div>
+            
+            <div class="flex flex-wrap items-center gap-2">
+                <!-- Interactive Theme Switcher / Highlight Toggler -->
+                <button onclick="toggleHighlightAI()" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold px-3 py-1.5 rounded-lg text-xs transition flex items-center space-x-1.5">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span id="highlightBtnText">Highlight AI Keywords</span>
+                </button>
+                
+                <button onclick="toggleStyle()" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-semibold px-3 py-1.5 rounded-lg text-xs transition flex items-center space-x-1.5">
+                    <i class="fa-solid fa-arrows-rotate"></i>
+                    <span id="styleBtnText">Switch to Clean Style</span>
+                </button>
+
+                <button onclick="window.print()" class="bg-panorama-navy hover:bg-opacity-95 text-white font-medium px-4 py-2 rounded-lg shadow-sm transition flex items-center space-x-2 text-xs">
+                    <i class="fa-solid fa-file-pdf"></i>
+                    <span>Export / Print PDF</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Resume Container -->
+    <main id="resume-card" class="max-w-5xl mx-auto bg-white border border-slate-200 rounded-3xl shadow-xl overflow-hidden print-border-none print-padding transition-all duration-300">
+        
+        <!-- Top Header Banner -->
+        <header id="resume-header" class="bg-gradient-to-r from-panorama-navy to-[#081b2a] text-white p-8 md:p-12 relative">
+            <!-- Decorative Vector Elements -->
+            <div class="absolute top-0 right-0 w-48 h-48 bg-gradient-to-bl from-panorama-teal/20 to-transparent rounded-bl-full pointer-events-none"></div>
+            <div class="absolute -bottom-10 right-1/4 w-32 h-32 bg-panorama-sky/10 rounded-full filter blur-2xl pointer-events-none"></div>
+            
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 relative z-10">
+                <div>
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-panorama-teal/10 border border-panorama-teal/30 text-panorama-teal text-xs font-semibold mb-3 uppercase tracking-wider">
+                        <i class="fa-solid fa-user-gear text-[10px]"></i> CP Internal Candidate
+                    </div>
+                    <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight">Ivan Alonso Jurado</h1>
+                    <p id="candidate-role" class="text-panorama-teal font-bold text-xl mt-1.5 tracking-wide">Associate Implementation | AI & Workflow Engineer Candidate</p>
+                    <div class="flex flex-wrap items-center gap-y-2 gap-x-4 text-slate-300 text-xs mt-3">
+                        <span class="flex items-center gap-1.5">
+                            <i class="fa-solid fa-building text-panorama-sky"></i> Client Experience Team
+                        </span>
+                        <span class="text-slate-500">•</span>
+                        <span class="flex items-center gap-1.5">
+                            <i class="fa-solid fa-laptop-code text-panorama-sky"></i> Panorama Education Internal
+                        </span>
+                    </div>
+                </div>
+                
+                <!-- Quick Contact Info Card -->
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-5 text-sm text-slate-200 min-w-[280px] backdrop-blur-sm">
+                    <div class="space-y-3">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-7 h-7 rounded-lg bg-panorama-teal/10 flex items-center justify-center">
+                                <i class="fa-solid fa-envelope text-panorama-teal text-xs"></i>
+                            </div>
+                            <span class="font-medium text-xs sm:text-sm">ivan.jurado@panoramaed.com</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-7 h-7 rounded-lg bg-panorama-teal/10 flex items-center justify-center">
+                                <i class="fa-solid fa-location-dot text-panorama-teal text-xs"></i>
+                            </div>
+                            <span class="font-medium text-xs sm:text-sm">Mexico City, Mexico (Remote)</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-7 h-7 rounded-lg bg-panorama-teal/10 flex items-center justify-center">
+                                <i class="fa-brands fa-linkedin text-panorama-teal text-xs"></i>
+                            </div>
+                            <span class="font-medium text-xs sm:text-sm">linkedin.com/in/ivanalonsoj</span>
+                        </div>
+                        <!-- Clickable Link to Live Interactive Version (Visible on PDF) -->
+                        <div class="pt-2 border-t border-white/10 flex items-center space-x-3">
+                            <div class="w-7 h-7 rounded-lg bg-panorama-gold/10 flex items-center justify-center animate-pulse">
+                                <i class="fa-solid fa-wand-magic-sparkles text-panorama-gold text-xs"></i>
+                            </div>
+                            <a href="https://tu-usuario-github.github.io/tu-cv-interactivo/" target="_blank" class="text-panorama-gold hover:underline font-bold text-xs">
+                                Open Interactive Version 🌐
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Panorama Signature Spectrum Bar -->
+        <div class="gradient-line"></div>
+
+        <!-- Body Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-100">
+            
+            <!-- Left Sidebar (Width: 4/12 on large screen) -->
+            <div id="sidebar" class="lg:col-span-4 p-6 sm:p-8 bg-slate-50/70 space-y-8">
+                
+                <!-- Profile / Executive Summary -->
+                <section class="space-y-3">
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-panorama-navy flex items-center">
+                        <span class="w-1.5 h-3 bg-panorama-teal rounded-sm mr-2 inline-block"></span>
+                        Executive Profile
+                    </h2>
+                    <p class="text-xs sm:text-sm leading-relaxed text-slate-600">
+                        Systems-minded Implementation Associate at Panorama Education with a robust foundation in data analysis, pipeline discovery, and AI deployment design. Experienced in translating complex and ambiguous workflows into actionable system requirements. Adept at conceptualizing user-focused, conversational AI agents that reduce friction, protect data integrity, and drive internal team engagement.
+                    </p>
+                </section>
+
+                <!-- AI & Workflow Core Competencies -->
+                <section class="space-y-4">
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-panorama-navy flex items-center">
+                        <span class="w-1.5 h-3 bg-panorama-teal rounded-sm mr-2 inline-block"></span>
+                        AI & Automation Stack
+                    </h2>
+                    
+                    <!-- AI & LLM Tooling -->
+                    <div class="space-y-2">
+                        <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wide flex items-center">
+                            <i class="fa-solid fa-microchip text-panorama-sky mr-1.5 text-[10px]"></i> AI & Agentic Tooling
+                        </h3>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="tech-badge bg-white border border-slate-200 text-slate-700 px-2 py-1 rounded-lg text-xs font-medium transition duration-150 shadow-sm" data-ai="true">Prompt Engineering</span>
+                            <span class="tech-badge bg-white border border-slate-200 text-slate-700 px-2 py-1 rounded-lg text-xs font-medium transition duration-150 shadow-sm" data-ai="true">Conversational UX</span>
+                            <span class="tech-badge bg-white border border-slate-200 text-slate-700 px-2 py-1 rounded-lg text-xs font-medium transition duration-150 shadow-sm" data-ai="true">Agentic Design</span>
+                            <span class="tech-badge bg-white border border-slate-200 text-slate-700 px-2 py-1 rounded-lg text-xs font-medium transition duration-150 shadow-sm" data-ai="true">RAG & Retrieval Concepts</span>
+                            <span class="tech-badge bg-white border border-slate-200 text-slate-700 px-2 py-1 rounded-lg text-xs font-medium transition duration-150 shadow-sm" data-ai="true">Human-in-the-Loop Strategy</span>
+                        </div>
+                    </div>
+
+                    <!-- Engineering & Data -->
+                    <div class="space-y-2">
+                        <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wide flex items-center">
+                            <i class="fa-solid fa-code text-panorama-sky mr-1.5 text-[10px]"></i> Software & Core Data
+                        </h3>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="tech-badge bg-white border border-slate-200 text-slate-700 px-2 py-1 rounded-lg text-xs font-medium transition duration-150 shadow-sm">Python</span>
+                            <span class="tech-badge bg-white border border-slate-200 text-slate-700 px-2 py-1 rounded-lg text-xs font-medium transition duration-150 shadow-sm">Pandas & NumPy</span>
+                            <span class="tech-badge bg-white border border-slate-200 text-slate-700 px-2 py-1 rounded-lg text-xs font-medium transition duration-150 shadow-sm">Data Analysis</span>
+                            <span class="tech-badge bg-white border border-slate-200 text-slate-700 px-2 py-1 rounded-lg text-xs font-medium transition duration-150 shadow-sm">Requirements Gathering</span>
+                            <span class="tech-badge bg-white border border-slate-200 text-slate-700 px-2 py-1 rounded-lg text-xs font-medium transition duration-150 shadow-sm">Salesforce CRM</span>
+                        </div>
+                    </div>
+
+                    <!-- Systems & UX -->
+                    <div class="space-y-2">
+                        <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wide flex items-center">
+                            <i class="fa-solid fa-diagram-project text-panorama-sky mr-1.5 text-[10px]"></i> Systems & UX
+                        </h3>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="tech-badge bg-white border border-slate-200 text-slate-700 px-2 py-1 rounded-lg text-xs font-medium transition duration-150 shadow-sm" data-ai="true">Workflow Mapping</span>
+                            <span class="tech-badge bg-white border border-slate-200 text-slate-700 px-2 py-1 rounded-lg text-xs font-medium transition duration-150 shadow-sm" data-ai="true">Consultative Discovery</span>
+                            <span class="tech-badge bg-white border border-slate-200 text-slate-700 px-2 py-1 rounded-lg text-xs font-medium transition duration-150 shadow-sm">AI Ethics & Guardrails</span>
+                            <span class="tech-badge bg-white border border-slate-200 text-slate-700 px-2 py-1 rounded-lg text-xs font-medium transition duration-150 shadow-sm">Process Optimization</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Education Section (UAM Energy Engineering / Robotics) -->
+                <section class="space-y-3">
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-panorama-navy flex items-center">
+                        <span class="w-1.5 h-3 bg-panorama-teal rounded-sm mr-2 inline-block"></span>
+                        Education
+                    </h2>
+                    <div class="p-4 bg-white border border-slate-100 rounded-xl space-y-1">
+                        <h3 class="font-extrabold text-xs sm:text-sm text-slate-800">B.S. in Energy Engineering</h3>
+                        <p class="text-xs text-panorama-gray">Universidad Autónoma Metropolitana (UAM)</p>
+                        <p class="text-[11px] text-slate-500 italic">Social Service: Robotics Department (Control Systems & Automation)</p>
+                    </div>
+                </section>
+
+                <!-- Professional Credentials -->
+                <section class="space-y-3">
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-panorama-navy flex items-center">
+                        <span class="w-1.5 h-3 bg-panorama-teal rounded-sm mr-2 inline-block"></span>
+                        Credentials
+                    </h2>
+                    <div class="p-4 bg-white border border-slate-100 rounded-xl space-y-2">
+                        <div class="border-l-2 border-panorama-gold pl-2">
+                            <h3 class="font-extrabold text-xs text-slate-800">Build with AI Series</h3>
+                            <p class="text-[11px] text-panorama-gray">Google Developers</p>
+                            <p class="text-[11px] text-slate-500">Focus: LLM Deployment, System Guardrails & Multimodal Architectures</p>
+                        </div>
+                    </div>
+                </section>
+                
+            </div>
+
+            <!-- Right Main Area (Width: 8/12 on large screen) -->
+            <div class="lg:col-span-8 p-6 sm:p-8 space-y-8">
+                
+                <!-- Professional Experience Section -->
+                <section class="space-y-6">
+                    <h2 class="text-sm font-bold uppercase tracking-wider text-panorama-navy border-b border-slate-100 pb-2.5 flex items-center">
+                        <i class="fa-solid fa-briefcase text-panorama-teal mr-2"></i> Professional Experience
+                    </h2>
+                    
+                    <div class="space-y-6">
+                        <!-- Current Role at Panorama Education -->
+                        <div class="relative pl-5 border-l-2 border-panorama-teal group">
+                            <!-- Bullet Indicator -->
+                            <div class="absolute -left-[6px] top-1.5 w-2.5 h-2.5 rounded-full bg-panorama-teal ring-4 ring-emerald-50 transition duration-150 group-hover:bg-panorama-gold"></div>
+                            
+                            <div class="flex flex-col sm:flex-row justify-between items-start gap-1">
+                                <div>
+                                    <h3 class="font-extrabold text-lg text-slate-800">Associate Implementation</h3>
+                                    <p class="text-sm font-semibold text-panorama-navy">Panorama Education • Remote / Mexico City</p>
+                                </div>
+                                <span class="bg-panorama-teal/10 text-panorama-teal text-xs font-bold px-3 py-1 rounded-full whitespace-nowrap">March 2026 – Present</span>
+                            </div>
+                            
+                            <ul class="mt-4 space-y-3 text-xs sm:text-sm text-slate-600 leading-relaxed list-disc pl-4">
+                                <li class="highlight-glow p-2 rounded-lg border border-transparent hover:bg-slate-50">
+                                    <strong>UX-Driven AI Prototyping:</strong> Built and launched a functional internal AI agent prototype. Designed custom instructions prioritizing highly natural, conversational workflows to make AI tools welcoming and accessible for team members with zero technical prompt experience.
+                                </li>
+                                <li class="highlight-glow p-2 rounded-lg border border-transparent hover:bg-slate-50">
+                                    <strong>Role Optimization & Diagnostics:</strong> Analyzed day-to-day implementation workloads and non-standard tickets that impact project timelines. Leveraged these real-world pain points to formulate actionable, AI-driven process optimization strategies designed to eliminate manual overhead for the Associate role.
+                                </li>
+                                <li class="highlight-glow p-2 rounded-lg border border-transparent hover:bg-slate-50">
+                                    <strong>End-to-End Workflow Design (Conceptual):</strong> Conceptualized a detailed, connected automation blueprint for the Salesforce 'Closed Won' lifecycle, detailing stages to map automatic team assignments, draft confirmation emails, generate custom tickets, and update assignees.
+                                </li>
+                                <li class="highlight-glow p-2 rounded-lg border border-transparent hover:bg-slate-50">
+                                    <strong>Human-in-the-Loop Oversight Strategy (Conceptual):</strong> Designed a strategic conceptual model for workflow governance, placing key human verification and approval checkpoints at vital steps to ensure data safety and control.
+                                </li>
+                                <li class="highlight-glow p-2 rounded-lg border border-transparent hover:bg-slate-50">
+                                    <strong>Consultative Data Discovery:</strong> Actively collaborated across internal teams to consult, identify, and map out the crucial backend and client-level data fields required to realistically develop and fuel proposed automation tools.
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Previous Technical Role -->
+                        <div class="relative pl-5 border-l-2 border-slate-200 group">
+                            <!-- Bullet Indicator -->
+                            <div class="absolute -left-[5px] top-1.5 w-2 h-2 rounded-full bg-slate-300 transition duration-150 group-hover:bg-panorama-teal"></div>
+                            
+                            <div class="flex flex-col sm:flex-row justify-between items-start gap-1">
+                                <div>
+                                    <h3 class="font-extrabold text-lg text-slate-800">Data Specialist & Systems Analyst</h3>
+                                    <p class="text-sm font-semibold text-panorama-navy">Enterprise Data Solutions</p>
+                                </div>
+                                <span class="bg-slate-100 text-slate-600 text-xs font-bold px-3 py-1 rounded-full whitespace-nowrap">Prior Professional Experience</span>
+                            </div>
+                            
+                            <ul class="mt-4 space-y-3 text-xs sm:text-sm text-slate-600 leading-relaxed list-disc pl-4">
+                                <li>
+                                    <strong>Automated Data Cleaning:</strong> Programmed, tested, and optimized data-cleaning workflows in Python utilizing <em>Pandas</em> and <em>NumPy</em> to process, format, and prepare massive complex operational datasets for secure ingestion.
+                                </li>
+                                <li>
+                                    <strong>Technical Documentation:</strong> Prepared clear procedural flowcharts, system integration requirements, and technical handbooks to guide operational team members through onboarding and routine processes.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Strategic AI Philosophy / Statement -->
+                <section class="bg-gradient-to-br from-slate-50 to-[#00A3E0]/5 border border-slate-100 rounded-2xl p-6 space-y-3">
+                    <h3 class="text-xs font-extrabold uppercase tracking-widest text-panorama-navy flex items-center">
+                        <i class="fa-solid fa-lightbulb text-panorama-gold mr-2 text-sm"></i> Strategic Vision: Operational AI at Scale
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        I believe that building scalable AI within the Client Partnership team is not about deploying isolated, rigid code. It’s about building **flexible, human-guided systems** that integrate beautifully with current user routines. By focusing on empathetic UX design, providing bulletproof "Human-in-the-Loop" checkpoints, and educating colleagues, we can turn technological potential into robust, high-trust workflows that elevate the entire client experience.
+                    </p>
+                </section>
+                
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="bg-slate-50 p-6 text-center border-t border-slate-100 text-xs text-panorama-gray">
+            <p class="font-medium">Ivan Alonso Jurado — Internal Candidate for Client Experience AI Workflow Engineer</p>
+            <p class="text-[10px] text-slate-400 mt-1">Built with custom Panorama Education brand assets. Mexico City (Remote)</p>
+        </footer>
+    </main>
+
+    <!-- Interactive Logic Script -->
+    <script>
+        let aiHighlighted = false;
+        let cleanStyle = false;
+
+        function toggleHighlightAI() {
+            aiHighlighted = !aiHighlighted;
+            const badges = document.querySelectorAll('[data-ai="true"]');
+            const buttonText = document.getElementById('highlightBtnText');
+            
+            badges.forEach(badge => {
+                if (aiHighlighted) {
+                    badge.classList.remove('bg-white', 'text-slate-700', 'border-slate-200');
+                    badge.classList.add('bg-amber-100', 'text-amber-900', 'border-amber-400', 'scale-105');
+                } else {
+                    badge.classList.add('bg-white', 'text-slate-700', 'border-slate-200');
+                    badge.classList.remove('bg-amber-100', 'text-amber-900', 'border-amber-400', 'scale-105');
+                }
+            });
+
+            buttonText.innerText = aiHighlighted ? "Clear Highlights" : "Highlight AI Keywords";
+        }
+
+        function toggleStyle() {
+            cleanStyle = !cleanStyle;
+            const resumeHeader = document.getElementById('resume-header');
+            const candidateRole = document.getElementById('candidate-role');
+            const sidebar = document.getElementById('sidebar');
+            const styleBtnText = document.getElementById('styleBtnText');
+
+            if (cleanStyle) {
+                // Switch to clean minimalistic light styling
+                resumeHeader.classList.remove('from-panorama-navy', 'to-[#081b2a]', 'text-white');
+                resumeHeader.classList.add('bg-slate-50', 'text-panorama-navy', 'border-b', 'border-slate-200');
+                candidateRole.classList.remove('text-panorama-teal');
+                candidateRole.classList.add('text-panorama-sky');
+                sidebar.classList.remove('bg-slate-50/70');
+                sidebar.classList.add('bg-white');
+                styleBtnText.innerText = "Switch to Panorama Branding";
+            } else {
+                // Switch back to rich Panorama Corporate Branding
+                resumeHeader.classList.add('from-panorama-navy', 'to-[#081b2a]', 'text-white');
+                resumeHeader.classList.remove('bg-slate-50', 'text-panorama-navy', 'border-b', 'border-slate-200');
+                candidateRole.classList.add('text-panorama-teal');
+                candidateRole.classList.remove('text-panorama-sky');
+                sidebar.classList.add('bg-slate-50/70');
+                sidebar.classList.remove('bg-white');
+                styleBtnText.innerText = "Switch to Clean Style";
+            }
+        }
+    </script>
+</body>
+</html>
